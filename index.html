@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vingt et Un — le podcast qui explore les choix, les doutes et les chemins de la vingtaine." />
+  <meta name="description" content="Vingt et Un — le podcast de la vingtaine : des personnalités reviennent sur leurs 21 ans, des spécialistes répondent aux questions de notre génération." />
   <meta property="og:title" content="Vingt et Un — Le podcast" />
   <meta property="og:description" content="Des conversations sincères sur la vingtaine, les choix et les parcours." />
   <meta property="og:type" content="website" />
@@ -211,6 +211,7 @@
     img[src="david-foenkinos.jpg"] { object-position: 50% 0%; }
     img[src="karin-viard.jpg"] { object-position: 50% 20%; }
     img[src="felix-radu.jpg"] { object-position: 50% 25%; }
+    img[src="lucie-boudesseul.jpg"] { object-position: 52% 22%; }
     .latest__body { padding: 20px 18px 22px; }
     .latest__title { margin: 0 0 16px; font-size: 1.15rem; line-height: 1.3; font-weight: 700; }
     .latest__title small { display: block; margin-top: 4px; font-size: .92rem; font-weight: 500; color: var(--muted); }
@@ -339,6 +340,235 @@
     }
     .pill:hover { border-color: var(--accent); background: var(--accent-soft); }
     .pill svg { width: 24px; height: 24px; flex: 0 0 24px; }
+
+
+    /* ---------- Format « Question de génération » ---------- */
+    .format-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 0 0 22px;
+    }
+    .format-lockup img { height: 34px; width: auto; filter: grayscale(1) brightness(0); }
+    .format-lockup span {
+      font-stretch: 72%;
+      font-weight: 800;
+      font-size: .95rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding-top: 6px;
+      border-top: 3px solid var(--accent);
+    }
+    .questions .section-head p { color: #444; }
+    .q-themes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .q-themes li {
+      list-style: none;
+      padding: 6px 12px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .q-themes { padding: 0; margin-bottom: 0; }
+
+    /* Affiche « En question » : photo en fond, voile sombre, codes Vingt et Un (condensé, orange, filets) */
+    .q-cover {
+      container-type: inline-size;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      padding: 7%;
+      border-radius: 14px;
+      background-color: #0d0d0d;
+      background-image: radial-gradient(120% 80% at 50% 35%, #2b2b2b 0%, #0d0d0d 70%);
+      background-size: cover;
+      background-position: center;
+      color: var(--paper);
+      text-align: left;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .q-cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      /* fondu noir tout autour + plus dense en haut et en bas pour le texte */
+      background:
+        linear-gradient(rgba(0,0,0,.22), rgba(0,0,0,.22)),
+        radial-gradient(ellipse 75% 65% at 50% 45%, rgba(0,0,0,0) 35%, rgba(0,0,0,.55) 75%, rgba(0,0,0,.95) 100%),
+        linear-gradient(180deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,.2) 55%, rgba(0,0,0,.92) 100%);
+      box-shadow: inset 0 0 12cqi 4cqi rgba(0,0,0,.85);
+    }
+    .q-cover[hidden], img[hidden] { display: none; }
+    .q-cover__top { display: flex; justify-content: space-between; align-items: center; gap: 4cqi; }
+    .q-cover__top img { height: 6.5cqi; width: auto; filter: grayscale(1) brightness(0) invert(1); }
+    .q-cover__top span {
+      font-stretch: 72%;
+      font-weight: 800;
+      font-size: 3.6cqi;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .q-cover__question {
+      margin: auto 0 0;
+      font-stretch: 72%;
+      font-weight: 800;
+      font-size: 10cqi;
+      line-height: 1.02;
+      text-transform: uppercase;
+      text-wrap: balance;
+      text-shadow: 0 .5cqi 4cqi rgba(0,0,0,.55);
+    }
+    .q-cover__guest { margin: 4.5cqi 0 0; }
+    .q-cover__guest small {
+      display: block;
+      font-size: 3cqi;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .7);
+    }
+    .q-cover__guest strong {
+      display: block;
+      margin-top: .8cqi;
+      font-stretch: 72%;
+      font-weight: 800;
+      font-size: 5.6cqi;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .q-cover__role { display: block; margin-top: 1.4cqi; font-size: 3cqi; line-height: 1.3; color: rgba(255, 255, 255, .8); }
+    .latest__media:has(.q-cover:not([hidden])) { aspect-ratio: auto; }
+    .ep--question .ep__media { background: var(--ink); }
+    .ep--question .q-cover { transition: transform .5s ease; }
+    .ep--question:hover .q-cover { transform: scale(1.015); }
+    .ep--question .ep__body { display: flex; flex-direction: column; flex: 1; }
+    .ep--question .ep__title { font-size: 1.45rem; }
+
+    /* Liste « En question » : mêmes codes que le reste du site (filets, titres condensés, orange) */
+    .questions-grid { display: block; border-top: 3px solid var(--accent); }
+    .q-row {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr) auto;
+      gap: 12px clamp(24px, 4vw, 56px);
+      align-items: center;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: background .2s ease, padding .2s ease;
+    }
+    .q-row:hover { background: var(--accent-soft); padding-inline: 16px; }
+    .q-row__poster .q-cover { border-radius: 8px; }
+    .q-row__kicker { margin: 0 0 8px; font-size: .86rem; font-weight: 600; color: var(--accent-text); }
+    .q-row__num {
+      margin: 0;
+      font-stretch: 72%;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      line-height: .85;
+      color: var(--ink);
+    }
+    .q-row__num small {
+      display: block;
+      margin-bottom: 8px;
+      font-stretch: 100%;
+      font-size: .86rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--accent-text);
+    }
+    .q-row__title {
+      margin: 0;
+      font-stretch: 72%;
+      font-weight: 800;
+      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+      line-height: .95;
+      text-transform: uppercase;
+    }
+    .q-row__title button { all: unset; cursor: pointer; }
+    .q-row__title button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .q-row__guest { margin: 10px 0 0; font-size: .96rem; line-height: 1.4; color: var(--muted); }
+    .q-row__guest strong { color: var(--ink); font-weight: 700; }
+    .q-row__desc { margin: 10px 0 0; max-width: 62ch; font-size: .96rem; color: #333; }
+    .q-row__play {
+      padding: 0;
+      border: 0;
+      background: none;
+      font: 600 .95rem var(--font);
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .q-row:hover .q-row__play, .q-row__play:hover { color: var(--accent-text); }
+    .latest__media .q-cover, .episode-modal__top .q-cover { border-radius: 0; }
+    .episode-modal__top .q-cover { border-radius: 14px; }
+
+    /* ---------- Les deux formats (juste sous l'accueil) ---------- */
+    .formats { padding-block: clamp(56px, 7vw, 96px); border-bottom: 1px solid var(--line); }
+    .formats__intro {
+      margin: 0 0 28px;
+      font-stretch: 72%;
+      font-weight: 800;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .formats__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 3px solid var(--accent);
+    }
+    .format-card {
+      display: flex;
+      flex-direction: column;
+      padding: 28px 32px 32px 0;
+      text-decoration: none;
+      transition: background .2s ease, padding .2s ease;
+    }
+    .format-card + .format-card { padding-left: 32px; border-left: 1px solid var(--line); }
+    .format-card:hover { background: var(--accent-soft); padding-left: 20px; }
+    .format-card + .format-card:hover { padding-left: 32px; }
+    .format-card__tag {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: .86rem;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+    .format-card__tag span:last-child { color: var(--muted); font-weight: 500; }
+    .format-card__lockup { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .format-card__lockup img { height: 30px; width: auto; filter: grayscale(1) brightness(0); }
+    .format-card__name {
+      font-stretch: 72%;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      line-height: .85;
+      text-transform: uppercase;
+    }
+    .format-card__what { margin: 20px 0 6px; font-size: 1.12rem; font-weight: 700; line-height: 1.35; }
+    .format-card__desc { margin: 0; color: var(--muted); }
+    .format-card__go { margin-top: auto; padding-top: 22px; font-weight: 600; color: var(--ink); }
+    .format-card:hover .format-card__go { color: var(--accent-text); }
+    .section-head .section-kicker { margin: 0 0 14px; font-size: .9rem; font-weight: 600; color: var(--accent-text); }
+    .ep__meta span { white-space: nowrap; }
+
+    /* Cartes invités plus compactes */
+    .episodes-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+    .ep__media { border-radius: 12px; }
+    .ep__meta { margin: 14px 0 6px; padding-bottom: 8px; font-size: .78rem; }
+    .ep__title { font-size: 1.1rem; line-height: 1.25; }
+    .ep__role { font-size: .86rem; }
+    .ep__desc { margin-top: 10px; font-size: .86rem; line-height: 1.5; }
+    .ep__more { margin-top: 8px; font-size: .82rem; }
+    .ep__listen { gap: 6px; padding-top: 14px; }
+    .ep__listen .pill { min-height: 32px; padding: 0 10px 0 6px; gap: 6px; font-size: .76rem; }
+    .ep__listen .pill svg { width: 20px; height: 20px; flex-basis: 20px; }
 
     /* ---------- Le concept ---------- */
     .concept__grid {
@@ -476,7 +706,7 @@
 
     /* ---------- Adaptations ---------- */
     @media (max-width: 1024px) {
-      .episodes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .episodes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -502,19 +732,34 @@
       .hero__grid, .concept__grid, .team__grid, .contact__grid, .section-head { grid-template-columns: 1fr; }
       .latest { max-width: 440px; }
       .concept__points { grid-template-columns: 1fr; }
+      .formats__grid { grid-template-columns: 1fr; }
+      .format-card, .format-card + .format-card { padding: 24px 0; border-left: 0; }
+      .format-card + .format-card { border-top: 1px solid var(--line); }
+      .format-card:hover, .format-card + .format-card:hover { padding-left: 0; background: none; }
       .concept__points div, .concept__points div + div { padding: 20px 0; border-left: 0; }
       .concept__points div + div { border-top: 1px solid var(--line); }
       .team__photo { aspect-ratio: 4 / 3; }
       .episode-modal__top { grid-template-columns: 1fr; padding: 24px 22px 0; gap: 22px; }
-      .episode-modal__image { max-width: 220px; }
+      .episode-modal__image, .episode-modal__top .q-cover { max-width: 220px; }
       .episode-modal__platforms { padding: 20px 22px 26px; }
       .episode-modal__share { margin-left: 0; }
     }
 
     @media (max-width: 600px) {
       body { font-size: 16px; }
-      .episodes-grid, .platforms { grid-template-columns: 1fr; }
+      .platforms { grid-template-columns: 1fr; }
+      .episodes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+      .ep__desc, .ep__more { display: none; }
+      .ep__title { font-size: 1rem; }
+      .ep__meta { flex-wrap: wrap; gap: 2px 8px; font-size: .72rem; }
+      .ep__listen .pill { padding: 0 6px; }
+      .ep__listen .pill span { display: none; }
       .hero__actions .btn, .contact__actions .btn { width: 100%; }
+      .q-row { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 22px 0; align-items: start; }
+      .q-row__play { grid-column: 1 / -1; }
+      .q-row:hover { padding-inline: 0; background: none; }
+      .q-row__num { font-size: 2.4rem; }
+      .q-row__play { justify-self: start; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -532,7 +777,8 @@
         <span></span><span></span><span></span><span class="sr-only">Ouvrir le menu</span>
       </button>
       <nav id="main-nav" class="main-nav" aria-label="Navigation principale">
-        <a href="#episodes">Épisodes</a>
+        <a href="#episodes">En portrait</a>
+        <a href="#questions">En question</a>
         <a href="#concept">Le concept</a>
         <a href="#equipe">À propos</a>
         <a href="#contact" class="nav-contact">Nous contacter</a>
@@ -551,18 +797,19 @@
           <p class="kicker">Le podcast de la vingtaine</p>
           <h1 class="display">Un podcast qui désacralise la vingtaine&nbsp;!</h1>
           <p class="hero__lead">
-            Chaque épisode, un invité revient sur ses 21 ans&nbsp;: les doutes, les détours
-            et les décisions qui l’ont mené là où il est aujourd’hui.
+            Des personnalités reviennent sur leurs 21 ans&nbsp;: les doutes, les détours
+            et les décisions qui ont tout changé. Et des spécialistes répondent aux
+            questions que se pose notre génération.
           </p>
           <div class="hero__actions">
-            <a class="btn" href="#episodes">Voir les épisodes</a>
-            <a class="btn btn--ghost" href="#plateformes">Écouter le podcast</a>
-          </div>
+            <a class="btn" href="#episodes">Vingt et Un en portrait</a>
+            <a class="btn btn--ghost" href="#questions">Vingt et Un en question</a>
+                      </div>
         </div>
 
         <aside class="latest" id="latest" aria-label="Dernier épisode" hidden>
           <div class="latest__label"><span>Dernier épisode</span><span id="latest-date"></span></div>
-          <div class="latest__media"><img id="latest-image" src="" alt=""></div>
+          <div class="latest__media"><img id="latest-image" src="" alt=""><div class="q-cover" id="latest-cover" hidden></div></div>
           <div class="latest__body">
             <p class="latest__title" id="latest-title"></p>
             <button class="btn" type="button" id="latest-open">Écouter l’épisode</button>
@@ -573,11 +820,35 @@
 
     <div class="guests" aria-label="Nos invités">
       <div class="guests__track" aria-hidden="true">
-        <span>Félix Radu</span><span>Karin Viard</span><span>David Foenkinos</span><span>Aurélie Merle</span><span>Laurent Perez del Mar</span><span>Catherine Ceylac</span><span>Jeanne Herry</span><span>Fanny Herrero</span><span>Matthias Dandois</span><span>Mehdi Chaoui</span><span>Gartin 591</span><span>Yzoula</span><span>Simon Bernard</span><span>Maxime Lagarde</span><span>Camille Lorillon</span><span>Juanita Fellag</span><span>Jérôme Delafosse</span>
-        <span>Félix Radu</span><span>Karin Viard</span><span>David Foenkinos</span><span>Aurélie Merle</span><span>Laurent Perez del Mar</span><span>Catherine Ceylac</span><span>Jeanne Herry</span><span>Fanny Herrero</span><span>Matthias Dandois</span><span>Mehdi Chaoui</span><span>Gartin 591</span><span>Yzoula</span><span>Simon Bernard</span><span>Maxime Lagarde</span><span>Camille Lorillon</span><span>Juanita Fellag</span><span>Jérôme Delafosse</span>
+        <span>Lucie Boudesseul</span><span>Michael Stora</span><span>Félix Radu</span><span>Karin Viard</span><span>David Foenkinos</span><span>Aurélie Merle</span><span>Laurent Perez del Mar</span><span>Catherine Ceylac</span><span>Jeanne Herry</span><span>Fanny Herrero</span><span>Matthias Dandois</span><span>Mehdi Chaoui</span><span>Gartin 591</span><span>Yzoula</span><span>Simon Bernard</span><span>Maxime Lagarde</span><span>Camille Lorillon</span><span>Juanita Fellag</span><span>Jérôme Delafosse</span>
+        <span>Lucie Boudesseul</span><span>Michael Stora</span><span>Félix Radu</span><span>Karin Viard</span><span>David Foenkinos</span><span>Aurélie Merle</span><span>Laurent Perez del Mar</span><span>Catherine Ceylac</span><span>Jeanne Herry</span><span>Fanny Herrero</span><span>Matthias Dandois</span><span>Mehdi Chaoui</span><span>Gartin 591</span><span>Yzoula</span><span>Simon Bernard</span><span>Maxime Lagarde</span><span>Camille Lorillon</span><span>Juanita Fellag</span><span>Jérôme Delafosse</span>
       </div>
-      <p class="sr-only">Parmi nos invités : Félix Radu, Karin Viard, David Foenkinos, Aurélie Merle, Laurent Perez del Mar, Catherine Ceylac, Jeanne Herry, Fanny Herrero, Matthias Dandois, Mehdi Chaoui, Gartin 591, Yzoula, Simon Bernard, Maxime Lagarde, Camille Lorillon, Juanita Fellag et Jérôme Delafosse.</p>
+      <p class="sr-only">Parmi nos invités : Lucie Boudesseul, Michael Stora, Félix Radu, Karin Viard, David Foenkinos, Aurélie Merle, Laurent Perez del Mar, Catherine Ceylac, Jeanne Herry, Fanny Herrero, Matthias Dandois, Mehdi Chaoui, Gartin 591, Yzoula, Simon Bernard, Maxime Lagarde, Camille Lorillon, Juanita Fellag et Jérôme Delafosse.</p>
     </div>
+
+
+    <!-- LES DEUX FORMATS -->
+    <section id="formats" class="formats" aria-labelledby="formats-title">
+      <div class="wrap">
+        <h2 class="formats__intro" id="formats-title">Deux façons d’écouter la vingtaine</h2>
+        <div class="formats__grid">
+          <a class="format-card" href="#episodes">
+            <span class="format-card__tag"><span>Format 1</span><span data-format-count="portrait"></span></span>
+            <span class="format-card__lockup"><img src="logo-footer.png" alt="Vingt et Un"><span class="format-card__name">En portrait</span></span>
+            <p class="format-card__what">Une personnalité revient sur ses 21&nbsp;ans.</p>
+            <p class="format-card__desc">Qui elle était, ce qu’elle cherchait, ses doutes et ce qui a tout fait basculer. Artistes, sportifs, entrepreneurs, avocates…</p>
+            <span class="format-card__go">Voir les portraits ↓</span>
+          </a>
+          <a class="format-card" href="#questions">
+            <span class="format-card__tag"><span>Format 2</span><span data-format-count="question"></span></span>
+            <span class="format-card__lockup"><img src="logo-footer.png" alt="Vingt et Un"><span class="format-card__name">En question</span></span>
+            <p class="format-card__what">Une question posée à un spécialiste, sur les questions que l’on se pose à 20&nbsp;ans.</p>
+            <p class="format-card__desc">Écrans, amour, argent, climat… On choisit une question et on la pose à quelqu’un qui a passé sa vie à l’étudier.</p>
+            <span class="format-card__go">Voir les questions ↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
 
     <!-- PLATEFORMES -->
     <section id="plateformes" class="section">
@@ -626,10 +897,35 @@
     <section id="episodes" class="section">
       <div class="wrap">
         <div class="section-head">
-          <h2 class="display">Les épisodes</h2>
-          <p>Du plus récent au plus ancien. Cliquez sur un invité pour lire la présentation complète de l’épisode.</p>
+          <div>
+            <p class="section-kicker">Format 1</p>
+            <h2 class="display">Vingt et Un en portrait</h2>
+          </div>
+          <p>Une personnalité revient sur ses 21 ans&nbsp;: qui elle était, ce qu’elle cherchait, ce qui a tout fait basculer. Du plus récent au plus ancien, cliquez sur un invité pour lire la présentation complète.</p>
         </div>
         <div class="episodes-grid" id="episodes-grid">
+          <p class="rss-status">Chargement des épisodes…</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- VINGT ET UN EN QUESTION -->
+    <section id="questions" class="section questions">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Format 2</p>
+            <h2 class="display">Vingt et Un en question</h2>
+          </div>
+          <div>
+            <p><strong style="color:var(--ink)">Une question posée à un spécialiste, sur les questions que l’on se pose à 20&nbsp;ans&nbsp;!</strong> On en choisit une, et on la pose à quelqu’un qui a passé sa vie à l’étudier. Pour comprendre, plutôt que juger.</p>
+            <ul class="q-themes" aria-label="Thèmes abordés">
+              <li>Écrans</li><li>Amour</li><li>Argent</li><li>Climat</li><li>Sport</li><li>Politique</li>
+            </ul>
+          </div>
+        </div>
+        <div class="episodes-grid questions-grid" id="questions-grid">
           <p class="rss-status">Chargement des épisodes…</p>
         </div>
       </div>
@@ -648,6 +944,11 @@
             <p>
               Ici, les invités racontent leurs détours, leurs hésitations et les rencontres
               qui ont changé leur trajectoire. Pas de recette magique, juste des histoires vraies.
+            </p>
+            <p>
+              Et parce que la vingtaine soulève aussi des questions plus larges,
+              <strong>Vingt et Un en question</strong> donne la parole à des spécialistes&nbsp;:
+              une question que l’on se pose tous à 20&nbsp;ans, une heure pour y voir plus clair.
             </p>
           </div>
         </div>
@@ -741,6 +1042,7 @@
       <button class="episode-modal__close" type="button" data-close-modal aria-label="Fermer">×</button>
       <div class="episode-modal__top">
         <img class="episode-modal__image" id="episode-modal-image" src="logo.png" alt="">
+        <div class="q-cover" id="episode-modal-cover" hidden></div>
         <div>
           <p class="episode-modal__eyebrow" id="episode-modal-eyebrow"></p>
           <h2 class="episode-modal__title" id="episode-modal-title"></h2>
@@ -877,6 +1179,20 @@
         apple: "https://podcasts.apple.com/fr/podcast/vingt-et-un/id6790472406?i=1000801034082",
         deezer: "https://link.deezer.com/s/34VErQuabuBkD93FGrYfh",
         youtube: "https://youtu.be/33tuRDIssL0?si=pqElvwbeAJsurJ6M"
+      },
+      {
+        match: ["michael stora", "stora"],
+        spotify: "https://open.spotify.com/episode/40C9pKyLEU7S1lySYhbHgB?si=K3oo3oEYQvKDJGVLhwcnCA",
+        apple: "https://podcasts.apple.com/fr/podcast/vingt-et-un/id6790472406?i=1000803301687",
+        deezer: "https://link.deezer.com/s/351vPLVvnfjZS4NAIPTO3",
+        youtube: "https://youtu.be/ZVf3ECi5r9s?si=r31EzY8d99RW4NzN"
+      },
+      {
+        match: ["lucie boudesseul", "boudesseul"],
+        spotify: "https://open.spotify.com/episode/1aiVOvKxBzUaF92w16H2M0?si=LkYCT1k-SqmE2GotwL6iSw",
+        apple: "https://podcasts.apple.com/fr/podcast/vingt-et-un/id6790472406?i=1000804558503",
+        deezer: "",
+        youtube: "https://youtu.be/ZJgzySPjuFY?si=TokoSI2byR2xi-Ix"
       }
     ];
 
@@ -947,6 +1263,40 @@ En faisant des mots son terrain de jeu, en les maniant avec une sensibilité et 
 Dans cet épisode, on a parlé d’amour, de confiance en soi, du regard des autres, de l’impact des réseaux sociaux, de ses débuts et de cette drôle de période où l’on est censé devenir adulte sans vraiment savoir comment.`,
     };
 
+    episodeDescriptionOverrides.stora = `Et si les jeux vidéo pouvaient soigner ? Psychanalyste et spécialiste de l’impact du numérique sur notre santé mentale, Michael Stora est l’un des pionniers d’une méthode encore méconnue : soigner les maux… par le jeu vidéo.
+
+Dans son école, l’École des héros, il ne se contente pas de faire jouer ses patients : il construit des jeux avec eux. Car c’est dans la création que tout se joue. Se confronter à l’échec, apprivoiser la frustration, accepter la difficulté.
+
+Dans cet épisode, on a parlé du rapport que notre génération entretient avec les jeux vidéo. Pourquoi aime-t-on autant les jeux violents ? Est-ce le signe d’une part de perversité en nous ? Que dit le phénomène GTA de notre société ? Et quelle place l’industrie du gaming laisse-t-elle aux femmes, derrière l’écran comme dans les avatars qu’elle met en scène ?
+
+🎮 Un épisode pour tous ceux qui ont grandi une manette à la main, et pour ceux qui se demandent ce que les écrans font vraiment à notre tête.`;
+
+    episodeDescriptionOverrides.lucie = `Pilote de moto professionnelle, Lucie Boudesseul n’avait jamais imaginé son avenir loin des circuits. Depuis des années, sa vie tourne autour d’une passion : la moto.
+
+Puis, en mai dernier, un accident vient tout bousculer. Et avec lui, une question que beaucoup se posent à 20 ans, mais rarement de manière aussi brutale : que fait-on lorsque le chemin que l’on s’était tracé ne ressemble plus à celui que l’on avait prévu ?
+
+Dans cet épisode, Lucie revient sur ses années passées à rouler, sur ce que signifie consacrer sa vie à une passion, et sur la manière dont elle a dû repenser ses projets pour envisager son avenir autrement.
+
+🏍️ Une conversation sur la passion, la résilience et cette question qui traverse tout l’épisode : comment se réinventer lorsque l’on a tout donné à une seule chose ?`;
+
+    /*
+      FORMAT « VINGT ET UN EN QUESTION »
+      Un épisode est rangé dans ce format dès qu'il a une question ci-dessous
+      (ou si son titre sur Spotify contient « Vingt et Un en question »).
+      Pour en ajouter un : clé éditoriale + question ici, puis description, intro,
+      editorialKey, fallbackEpisodes et knownEpisodeNames comme pour les autres.
+    */
+    const FORMAT_QUESTION_NAME = "Vingt et Un en question";
+    const FORMAT_QUESTION_SHORT = "En question";
+    const episodeQuestions = {
+      stora: "Que disent les jeux vidéo de notre génération\u00a0?"
+    };
+    // Photo de fond de l'affiche : dépose l'image dans le dossier du site et écris son nom ici
+    // (ex. "stora-cover.jpg"). Laisse "" pour l'affiche sombre sans photo.
+    const episodeCovers = {
+      stora: "stora-cover.jpg"
+    };
+
     // Première phrase affichée sur la carte (le reste est dans « Lire la suite »)
     const episodeIntros = {
       yzoula: "Découvrez Yzoula, qui fait ses débuts au sein du groupe La Femme.",
@@ -961,7 +1311,9 @@ Dans cet épisode, on a parlé d’amour, de confiance en soi, du regard des aut
       laurent: "Laurent Perez del Mar, compositeur de musiques de films, revient sur sa vocation et sur ce que c'est que mettre en musique les émotions des autres.",
       karin: "Césarisée, saluée par le public comme par la critique, Karin Viard s’était pourtant donné dix ans pour réussir. Elle revient sur une vingtaine aussi exaltante que douloureuse.",
       david: "À 16 ans, il frôle la mort. À 20 ans, il écrit seul dans sa chambre. Aujourd’hui, David Foenkinos est l’un des auteurs les plus lus de France.",
-      felix: "Chroniqueur, chanteur, interprète, poète… Félix Radu se livre sur la vingtaine : le poids des attentes, le décalage, les premiers amours et la quête de sa voie."
+      felix: "Chroniqueur, chanteur, interprète, poète… Félix Radu se livre sur la vingtaine : le poids des attentes, le décalage, les premiers amours et la quête de sa voie.",
+      stora: "Violence, GTA, place des femmes dans le gaming… Le psychanalyste Michael Stora, qui soigne ses patients en créant des jeux vidéo avec eux, nous aide à comprendre ce que nos manettes disent de nous.",
+      lucie: "Pilote de moto professionnelle, Lucie Boudesseul n’avait jamais imaginé son avenir loin des circuits. Jusqu’à son accident, en mai dernier."
     };
 
     // Clé éditoriale d'un épisode à partir de son titre
@@ -979,6 +1331,8 @@ Dans cet épisode, on a parlé d’amour, de confiance en soi, du regard des aut
       if (normalizedTitle.includes("foenkinos")) return "david";
       if (normalizedTitle.includes("karin viard") || normalizedTitle.includes("viard")) return "karin";
       if (normalizedTitle.includes("felix radu") || normalizedTitle.includes("radu")) return "felix";
+      if (normalizedTitle.includes("michael stora") || normalizedTitle.includes("stora")) return "stora";
+      if (normalizedTitle.includes("lucie boudesseul") || normalizedTitle.includes("boudesseul")) return "lucie";
       return "";
     };
 
@@ -991,11 +1345,19 @@ Dans cet épisode, on a parlé d’amour, de confiance en soi, du regard des aut
       laurent: "laurent-perez-del-mar.jpg",
       david: "david-foenkinos.jpg",
       karin: "karin-viard.jpg",
-      felix: "felix-radu.jpg"
+      felix: "felix-radu.jpg",
+      lucie: "lucie-boudesseul.jpg"
     };
 
     const normalizeTitle = (value = "") =>
       value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+    const formatOfItem = (item) => {
+      if (item.format) return item.format;
+      const t = normalizeTitle(String(item.title || ""));
+      const key = editorialKey(t);
+      return (key && episodeQuestions[key]) || t.includes("vingt et un en question") || t.includes("question de generation") ? "question" : "portrait";
+    };
 
     const escapeHtml = (value = "") =>
       String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1055,6 +1417,13 @@ Dans cet épisode, on a parlé d’amour, de confiance en soi, du regard des aut
           `<a class="pill" href="${escapeHtml(links[type])}" target="_blank" rel="noopener noreferrer" aria-label="${type === "youtube" ? "Regarder" : "Écouter"} ${escapeHtml(title)} sur ${platformLabels[type]}">${icons[type]}<span>${platformLabels[type]}</span></a>`
         ).join("");
 
+    // Affiche d'un épisode « En question »
+    const coverStyle = (data) => data.cover ? `background-image:url('${encodeURI(data.cover)}')` : "";
+    const questionCoverInner = (data, name, role) => `
+      <div class="q-cover__top"><img src="logo-footer.png" alt="Vingt et Un"><span>${escapeHtml(FORMAT_QUESTION_SHORT)} · ${escapeHtml(data.number)}</span></div>
+      <p class="q-cover__question">${escapeHtml(data.question)}</p>
+      <p class="q-cover__guest"><small>Avec</small><strong>${escapeHtml(name)}</strong>${role ? `<span class="q-cover__role">${escapeHtml(role)}</span>` : ""}</p>`;
+
     const episodeRegistry = new Map();
 
     const shareUrlForEpisode = (slug) => {
@@ -1073,15 +1442,22 @@ Dans cet épisode, on a parlé d’amour, de confiance en soi, du regard des aut
       const modal = document.getElementById("episode-modal");
       const { name, role } = splitTitle(data.title);
 
-      document.getElementById("episode-modal-eyebrow").textContent =
-        `Épisode ${data.number}${data.date ? ", " + data.date : ""}`;
-      document.getElementById("episode-modal-title").textContent = name;
+      const isQuestion = data.format === "question";
+      document.getElementById("episode-modal-eyebrow").textContent = isQuestion
+        ? `${FORMAT_QUESTION_NAME} · ${data.number}${data.date ? ", " + data.date : ""}`
+        : `Épisode ${data.number}${data.date ? ", " + data.date : ""}`;
+      document.getElementById("episode-modal-title").textContent = isQuestion ? data.question : name;
       document.getElementById("episode-modal-description").innerHTML =
-        (role ? `<p><strong>${escapeHtml(role)}</strong></p>` : "") +
+        (isQuestion
+          ? `<p><strong>Avec ${escapeHtml(name)}${role ? ", " + escapeHtml(role.charAt(0).toLowerCase() + role.slice(1)) : ""}</strong></p>`
+          : (role ? `<p><strong>${escapeHtml(role)}</strong></p>` : "")) +
         data.description.split(/\n\s*\n/).map((p) => `<p>${escapeHtml(p.trim())}</p>`).join("");
       const img = document.getElementById("episode-modal-image");
-      img.src = data.image || "logo.png";
-      img.alt = name;
+      const modalCover = document.getElementById("episode-modal-cover");
+      img.hidden = isQuestion;
+      modalCover.hidden = !isQuestion;
+      if (isQuestion) { modalCover.innerHTML = questionCoverInner(data, name, role); modalCover.setAttribute("style", coverStyle(data)); }
+      else { img.src = data.image || "logo.png"; img.alt = name; }
 
       const links = {
         spotify: data.links.spotify || platformLinks.spotify,
@@ -1132,15 +1508,31 @@ Dans cet épisode, on a parlé d’amour, de confiance en soi, du regard des aut
       const shortDescription = (key && episodeIntros[key]) || truncateAtWord(description, 170);
       const image = (key && localImages[key]) || item.thumbnail || "";
       const directLinks = getPlatformLinksForEpisode(title, item);
-      const number = String(item.episodeNumber || index + 1).padStart(2, "0");
+      const number = String(item.formatNumber || item.episodeNumber || index + 1).padStart(2, "0");
       const date = formatDate(item.pubDate);
       const { name, role } = splitTitle(title);
       const slug = episodeSlug(title);
-
-      episodeRegistry.set(slug, { title, description, image, links: directLinks, number, date, slug });
-
+      const format = item.format || formatOfItem(item);
+      const question = (key && episodeQuestions[key]) || name;
+      const cover = (key && episodeCovers[key]) || "";
+      episodeRegistry.set(slug, { title, description, image, links: directLinks, number, date, slug, format, question, cover });
       const article = document.createElement("article");
-      article.className = "ep";
+      article.className = format === "question" ? "ep ep--question" : "ep";
+      if (format === "question") {
+        article.className = "q-row";
+        const roleLower = role ? role.charAt(0).toLowerCase() + role.slice(1) : "";
+        article.innerHTML = `
+        <div class="q-row__poster"><div class="q-cover" style="${coverStyle({ cover })}">${questionCoverInner({ question, number, cover }, name, role)}</div></div>
+        <div>
+          <p class="q-row__kicker">${escapeHtml(FORMAT_QUESTION_SHORT)} · ${number}${date ? " · " + date : ""}</p>
+          <h3 class="q-row__title"><button type="button">${escapeHtml(question)}</button></h3>
+          <p class="q-row__guest">Avec <strong>${escapeHtml(name)}</strong>${roleLower ? ", " + escapeHtml(roleLower) : ""}</p>
+          ${shortDescription ? `<p class="q-row__desc">${escapeHtml(shortDescription)}</p>` : ""}
+        </div>
+        <button class="q-row__play" type="button">Écouter l’épisode ↗</button>`;
+        article.addEventListener("click", () => openEpisodeModal(slug));
+        return article;
+      }
       article.innerHTML = `
         <div class="ep__media">
           ${image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(name)}" loading="lazy">` : ""}
@@ -1294,6 +1686,23 @@ Dans cet épisode, on a parlé d’amour, de confiance en soi, du regard des aut
         thumbnail: "felix-radu.jpg",
         link: "https://open.spotify.com/episode/6FnrhawCd5u6c2g0tAwslL?si=nt9_jIhrRbmkIP3Jht2EAQ",
         pubDate: "2026-11-10"
+      },
+      {
+        episodeNumber: 19,
+        format: "question",
+        title: "Michael Stora — Psychanalyste, spécialiste du numérique et des jeux vidéo",
+        description: episodeDescriptionOverrides.stora,
+        thumbnail: "",
+        link: "https://open.spotify.com/episode/40C9pKyLEU7S1lySYhbHgB?si=K3oo3oEYQvKDJGVLhwcnCA",
+        pubDate: "2026-11-21"
+      },
+      {
+        episodeNumber: 20,
+        title: "Lucie Boudesseul — Pilote de moto professionnelle",
+        description: episodeDescriptionOverrides.lucie,
+        thumbnail: "lucie-boudesseul.jpg",
+        link: "https://open.spotify.com/episode/1aiVOvKxBzUaF92w16H2M0?si=LkYCT1k-SqmE2GotwL6iSw",
+        pubDate: "2026-11-28"
       }
     ];
 
@@ -1315,7 +1724,9 @@ Dans cet épisode, on a parlé d’amour, de confiance en soi, du regard des aut
       ["aurélie merle", "aurelie merle"],
       ["david foenkinos", "foenkinos"],
       ["karin viard", "viard"],
-      ["félix radu", "felix radu", "radu"]
+      ["félix radu", "felix radu", "radu"],
+      ["michael stora", "stora"],
+      ["lucie boudesseul", "boudesseul"]
     ];
 
     // Encadré « Dernier épisode » de l'accueil
@@ -1324,31 +1735,50 @@ Dans cet épisode, on a parlé d’amour, de confiance en soi, du regard des aut
       const box = document.getElementById("latest");
       if (!data || !box) return;
       const { name, role } = splitTitle(data.title);
-      document.getElementById("latest-date").textContent = data.date || `Épisode ${data.number}`;
+      document.getElementById("latest-date").textContent = data.date || (data.format === "question" ? `Question ${data.number}` : `Épisode ${data.number}`);
       const img = document.getElementById("latest-image");
-      img.src = data.image || "logo.png";
-      img.alt = name;
-      document.getElementById("latest-title").innerHTML =
-        escapeHtml(name) + (role ? `<small>${escapeHtml(role)}</small>` : "");
+      const cover = document.getElementById("latest-cover");
+      const isQuestion = data.format === "question";
+      img.hidden = isQuestion;
+      cover.hidden = !isQuestion;
+      if (isQuestion) { cover.innerHTML = questionCoverInner(data, name, role); cover.setAttribute("style", coverStyle(data)); }
+      else { img.src = data.image || "logo.png"; img.alt = name; }
+      document.getElementById("latest-title").innerHTML = isQuestion
+        ? escapeHtml(data.question) + `<small>${escapeHtml(FORMAT_QUESTION_NAME)}, avec ${escapeHtml(name)}</small>`
+        : escapeHtml(name) + (role ? `<small>${escapeHtml(role)}</small>` : "");
       document.getElementById("latest-open").onclick = () => openEpisodeModal(slug);
       box.hidden = false;
     };
 
-    const renderEpisodes = (grid, items) => {
-      grid.innerHTML = "";
+    const renderEpisodes = (items) => {
+      const grids = {
+        portrait: document.getElementById("episodes-grid"),
+        question: document.getElementById("questions-grid")
+      };
+      Object.values(grids).forEach((g) => { g.innerHTML = ""; });
       episodeRegistry.clear();
       const sorted = [...items].sort((a, b) => (b.episodeNumber || 0) - (a.episodeNumber || 0));
-      sorted.forEach((item, index) => grid.appendChild(createEpisodeCard(item, index)));
+      // Chaque format a sa propre numérotation (01 = le plus ancien)
+      const counters = { portrait: 0, question: 0 };
+      const numbered = [...sorted].reverse().map((item) => {
+        const format = formatOfItem(item);
+        counters[format] += 1;
+        return { ...item, format, formatNumber: counters[format] };
+      }).reverse();
+      numbered.forEach((item, index) => grids[item.format].appendChild(createEpisodeCard(item, index)));
+      document.getElementById("questions").hidden = counters.question === 0;
+      document.querySelectorAll("[data-format-count]").forEach((el) => {
+        const n = counters[el.dataset.formatCount] || 0;
+        el.textContent = n ? `${n} épisode${n > 1 ? "s" : ""}` : "Bientôt";
+      });
       if (sorted.length) renderLatest(episodeSlug(cleanText(sorted[0].title || "")));
       const requestedEpisode = new URL(window.location.href).searchParams.get("episode");
       if (requestedEpisode && episodeRegistry.has(requestedEpisode)) openEpisodeModal(requestedEpisode, false);
     };
 
     async function loadEpisodesFromRSS() {
-      const grid = document.getElementById("episodes-grid");
-
       // Affiche immédiatement les épisodes locaux ; le RSS actualise ensuite la liste si disponible.
-      renderEpisodes(grid, fallbackEpisodes);
+      renderEpisodes(fallbackEpisodes);
 
       try {
         const controller = new AbortController();
@@ -1367,7 +1797,9 @@ Dans cet épisode, on a parlé d’amour, de confiance en soi, du regard des aut
             return aliases.some((name) => t.includes(normalizeTitle(name)));
           });
           return fromFeed
-            ? { ...fallbackEpisodes[index], ...fromFeed, episodeNumber: fallbackEpisodes[index].episodeNumber, thumbnail: fallbackEpisodes[index].thumbnail }
+            ? { ...fallbackEpisodes[index], ...fromFeed, episodeNumber: fallbackEpisodes[index].episodeNumber, thumbnail: fallbackEpisodes[index].thumbnail || fromFeed.thumbnail, format: fallbackEpisodes[index].format,
+                // Format « En question » : on garde le titre « Nom — Rôle » du site (le titre Spotify est une accroche)
+                title: fallbackEpisodes[index].format === "question" ? fallbackEpisodes[index].title : fromFeed.title }
             : fallbackEpisodes[index];
         });
 
@@ -1379,7 +1811,7 @@ Dans cet épisode, on a parlé d’amour, de confiance en soi, du regard des aut
           })
           .map((item, index) => ({ ...item, episodeNumber: fallbackEpisodes.length + index + 1 }));
 
-        renderEpisodes(grid, [...orderedKnown, ...extras]);
+        renderEpisodes([...orderedKnown, ...extras]);
       } catch (error) {
         console.info("RSS indisponible : affichage local de secours.", error);
       }
